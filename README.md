@@ -4,7 +4,7 @@
 
 One shared shopping list in Home Assistant, split per store. Tap **I'm going** and each store's list arrives as a printed receipt or a notification.
 
-[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vibribbonee&repository=household-shopping-ha&category=integration)
+[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=oddgadgets&repository=household-shopping-ha&category=integration)
 
 <img src="docs/shopping-card.jpg" alt="The shopping card with items per store" width="420">
 
@@ -35,8 +35,8 @@ Renaming a store moves its items along. Receipts print Western European letters.
 
 ## Works with
 
-- [Epson receipt printer](https://github.com/vibribbonee/ha-epson-receipt-printer)
-- [Brother label printer](https://github.com/vibribbonee/ha-brother-label-printer)
+- [Epson receipt printer](https://github.com/oddgadgets/ha-epson-receipt-printer)
+- [Brother label printer](https://github.com/oddgadgets/ha-brother-label-printer)
 - [Tag and Telegram automation example](examples/automation.json)
 
 Upgrading from before 1.1? Remove the old `/local/household-shopping-card.js` resource.

@@ -9,7 +9,7 @@
     "telegram_bot"
   ],
   "codeowners": [
-    "@vibribbonee"
+    "@oddgadgets"
   ],
   "config_flow": true,
   "dependencies": [
@@ -17,9 +17,9 @@
     "http",
     "todo"
   ],
-  "documentation": "https://github.com/vibribbonee/household-shopping-ha#readme",
+  "documentation": "https://github.com/oddgadgets/household-shopping-ha#readme",
   "integration_type": "service",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/vibribbonee/household-shopping-ha/issues",
+  "issue_tracker": "https://github.com/oddgadgets/household-shopping-ha/issues",
   "version": "1.7.6"
 }
