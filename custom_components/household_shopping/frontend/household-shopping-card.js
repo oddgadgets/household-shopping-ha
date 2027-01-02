@@ -94,7 +94,7 @@ class HouseholdShoppingCard extends HTMLElement {
     <p id="store-empty" class="notice" hidden>Add your first store to start the list.</p>
     <section><div id="list"></div></section>
     <section><h3>Add an item</h3><form id="add">
-      <div class="row"><label class="wide">Item<input name="item" required maxlength="180" placeholder="Milk" autocomplete="off"></label><label class="small">Quantity<input name="quantity" type="number" inputmode="numeric" min="1" max="100" value="1" required></label></div>
+      <div class="row"><label class="wide">Item<input name="item" required maxlength="180" placeholder="Milk" autocomplete="off" list="previous"></label><datalist id="previous"></datalist><label class="small">Quantity<input name="quantity" type="number" inputmode="numeric" min="1" max="100" value="1" required></label></div>
       <div class="row"><label class="store-pick">Store<select name="store" class="store"></select></label><label>For<select name="requester" class="person"></select></label><label id="guest-name" hidden>Guest name<input name="guest" maxlength="40" disabled></label><button class="primary">Add</button></div></form></section>
     <section><h3>Go shopping</h3><form id="start">
       <div class="row"><label class="store-pick">Store<select class="store" name="store"></select></label><label>Who's going<input name="guest_shopper" maxlength="40" placeholder="Me" autocomplete="off"></label><button class="primary">I'm going</button></div>
@@ -213,6 +213,14 @@ class HouseholdShoppingCard extends HTMLElement {
       if(!groups.has(name)) groups.set(name,[]);
       groups.get(name).push({...item,uid:todo.uid});
     }
+    // Things bought before, offered while typing; not what's already on the list.
+    const wanted=new Set(this.items.filter(i=>i.status==='needs_action').map(i=>parseItem(i.summary || '').item.toLowerCase()));
+    const previous=new Map();
+    for(const todo of [...this.items].reverse().filter(i=>i.status==='completed')) {
+      const name=parseItem(todo.summary || '').item.trim();
+      if(name && !wanted.has(name.toLowerCase()) && !previous.has(name.toLowerCase())) previous.set(name.toLowerCase(),name);
+    }
+    this.shadowRoot.querySelector('#previous').innerHTML=[...previous.values()].slice(0,100).map(n=>`<option value="${esc(n)}">`).join('');
     const filled=[...groups].filter(([,items])=>items.length);
     list.innerHTML=filled.length?filled.map(([name,items])=>`<div class="group"><b>${esc(name)}<span>${items.length}</span></b>${items.map(i=>`<label class="item"><input type="checkbox" data-uid="${esc(i.uid)}"><span>${i.quantity>1?`${i.quantity}× `:''}${esc(i.item)}</span>${i.requester && i.requester!=='Household'?`<small>${esc(i.requester)}</small>`:''}</label>`).join('')}</div>`).join(''):'<p class="muted">The list is empty.</p>';
     for(const box of list.querySelectorAll('[data-uid]')) box.onchange=async()=>{
@@ -225,7 +233,7 @@ class HouseholdShoppingCard extends HTMLElement {
   renderTrips(trips) {
     const container=this.shadowRoot.querySelector('#trips');
     container.hidden=!trips.length;
-    container.innerHTML='<h3>Trips</h3>' + [...trips].reverse().map(t=>{
+    container.innerHTML='<h3>Trips</h3>' + [...trips].reverse().sort((a,b)=>(b.status==='collecting')-(a.status==='collecting')).map(t=>{
       const live=['collecting','sent','attention'].includes(t.status);
       const buttons=t.status==='collecting'?`<button class="primary" data-op="print_now">${this.printer?'Print now':'Send now'}</button>`:live?`<button class="primary" data-op="finish">Done</button><button data-op="reprint">${this.printer?'Reprint':'Send again'}</button>`:'';
       const undo=live?'<button data-op="rollback">Undo</button>':'';
